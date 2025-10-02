@@ -83,9 +83,8 @@ fun NotesItem(
 
             Text(
                 text = note.content,
-                style = MaterialTheme.typography.headlineMedium,
+                style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurface,
-                maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
         }
@@ -96,7 +95,8 @@ fun NotesItem(
         ) {
             Icon(
                 imageVector = Icons.Default.Delete,
-                contentDescription = "Delete note"
+                contentDescription = "Delete note",
+                tint = MaterialTheme.colorScheme.onSurface
             )
         }
     }

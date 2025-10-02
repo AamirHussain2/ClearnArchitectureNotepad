@@ -18,7 +18,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Save
+import androidx.compose.material3.Divider
 import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -33,6 +35,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
@@ -66,6 +70,7 @@ fun AddEditNoteScreen(
                         message = event.message
                     )
                 }
+
                 is AddEditNoteViewModel.UiEvent.SaveNote -> {
                     navController.navigateUp()
                 }
@@ -79,7 +84,8 @@ fun AddEditNoteScreen(
                 onClick = {
                     viewModel.onEvent(AddEditNoteEvent.SaveNote)
                 },
-                containerColor = MaterialTheme.colorScheme.primary
+                containerColor = MaterialTheme.colorScheme.primary,
+                shape = CircleShape
             ) {
                 Icon(
                     imageVector = Icons.Default.Save,
@@ -132,14 +138,20 @@ fun AddEditNoteScreen(
             }
             Spacer(modifier = Modifier.size(16.dp))
 
+            HorizontalDivider(
+                modifier = Modifier.padding(horizontal = 5.dp),
+                thickness = 1.dp,
+                color = Color.Black
+            )
+
             TransparentHintTextField(
                 text = titleState.text,
                 hint = titleState.hint,
-                onValueChange = {
-                    viewModel.onEvent(AddEditNoteEvent.EnteredTitle(it))
+                onValueChange = { value ->
+                    viewModel.onEvent(AddEditNoteEvent.EnteredTitle(value))
                 },
-                onFocusChange = {
-                    viewModel.onEvent(AddEditNoteEvent.ChangeTitleFocus(it))
+                onFocusChange = { focusState ->
+                    viewModel.onEvent(AddEditNoteEvent.ChangeTitleFocus(focusState))
                 },
                 isHintVisible = titleState.isHintVisible,
                 singleLine = true,
@@ -153,13 +165,17 @@ fun AddEditNoteScreen(
                 onValueChange = {
                     viewModel.onEvent(AddEditNoteEvent.EnteredContent(it))
                 },
-                onFocusChange = {
-                    viewModel.onEvent(AddEditNoteEvent.ChangeContentFocus(it))
+                onFocusChange = { focusState ->
+                    viewModel.onEvent(AddEditNoteEvent.ChangeContentFocus(focusState))
                 },
                 isHintVisible = contentState.isHintVisible,
-                textStyle = MaterialTheme.typography.headlineMedium,
+                textStyle = MaterialTheme.typography.bodyLarge,
                 modifier = Modifier.fillMaxHeight()
             )
         }
     }
 }
+
+@Composable
+@Preview(showBackground = true)
+fun AddEditNoteScreenPreview() {}

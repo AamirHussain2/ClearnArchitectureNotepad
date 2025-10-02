@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Sort
 import androidx.compose.material.icons.filled.Add
@@ -24,6 +25,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
@@ -61,7 +63,8 @@ fun NotesScreen(
                 onClick = {
                     navController.navigate(Screen.AddEditNoteScreen.route)
                 },
-                containerColor = MaterialTheme.colorScheme.primary
+                containerColor = MaterialTheme.colorScheme.primary,
+                shape = CircleShape
             ) {
                 Icon(imageVector = Icons.Default.Add, contentDescription = "Add note")
             }
@@ -76,7 +79,8 @@ fun NotesScreen(
                 scope.launch {
                     val result = snackBarHostState.showSnackbar(
                         message = "Note deleted",
-                        actionLabel = "Undo"
+                        actionLabel = "Undo",
+                        duration = SnackbarDuration.Short
                     )
                     if (result == SnackbarResult.ActionPerformed) {
                         viewModel.onEvent(NotesEvent.RestoreNote)
@@ -106,7 +110,8 @@ fun NoteScreenContent(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "Your notes",
+                modifier = Modifier.padding(start = 10.dp),
+                text = "Notepad",
                 style = MaterialTheme.typography.headlineMedium
             )
             IconButton(onClick = {
@@ -126,8 +131,7 @@ fun NoteScreenContent(
         ) {
             OrderSection(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 16.dp),
+                    .fillMaxWidth(),
                 noteOder = state.noteOrder,
                 onOrderChange = {
                     onEvent(NotesEvent.Order(it))
@@ -152,7 +156,7 @@ fun NoteScreenContent(
                         },
                     onDeleteClick = { onDelete(note) }
                 )
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(10.dp))
             }
         }
     }

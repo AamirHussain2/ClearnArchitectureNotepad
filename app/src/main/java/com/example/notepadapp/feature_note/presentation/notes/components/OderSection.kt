@@ -19,7 +19,7 @@ fun OrderSection(
     onOrderChange: (NoteOrder) -> Unit
 ) {
     Column(
-        modifier = Modifier
+        modifier = modifier
     ) {
         Row(
             modifier = Modifier.fillMaxWidth()
