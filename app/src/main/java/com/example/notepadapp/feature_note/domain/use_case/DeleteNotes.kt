@@ -4,7 +4,7 @@ import com.example.notepadapp.feature_note.domain.model.Note
 import com.example.notepadapp.feature_note.domain.repository.NoteRepository
 import javax.inject.Inject
 
-class DeleteNotes @Inject constructor(
+class DeleteNotes(
     private val repository: NoteRepository
 ) {
 

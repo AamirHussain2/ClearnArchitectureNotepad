@@ -1,9 +1,8 @@
 package com.example.notepadapp.feature_note.domain.use_case
 
-import javax.inject.Inject
-
-class NoteUseCase @Inject constructor(
+data class NoteUseCase(
     val getNotes: GetNotes,
-    val deleteNote: DeleteNotes
-) {
-}
+    val deleteNote: DeleteNotes,
+    val addNote: AddNote,
+    val getNote: GetNote
+)

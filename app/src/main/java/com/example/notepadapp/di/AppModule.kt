@@ -5,7 +5,9 @@ import androidx.room.Room
 import com.example.notepadapp.feature_note.data.data_source.NoteDatabase
 import com.example.notepadapp.feature_note.data.repository.NoteRepositoryImpl
 import com.example.notepadapp.feature_note.domain.repository.NoteRepository
+import com.example.notepadapp.feature_note.domain.use_case.AddNote
 import com.example.notepadapp.feature_note.domain.use_case.DeleteNotes
+import com.example.notepadapp.feature_note.domain.use_case.GetNote
 import com.example.notepadapp.feature_note.domain.use_case.GetNotes
 import com.example.notepadapp.feature_note.domain.use_case.NoteUseCase
 import dagger.Module
@@ -39,7 +41,9 @@ object AppModule {
     fun provideNoteUseCases(repository: NoteRepository): NoteUseCase {
         return NoteUseCase(
             getNotes = GetNotes(repository),
-            deleteNote = DeleteNotes(repository)
+            deleteNote = DeleteNotes(repository),
+            addNote = AddNote(repository),
+            getNote = GetNote(repository)
         )
     }
 

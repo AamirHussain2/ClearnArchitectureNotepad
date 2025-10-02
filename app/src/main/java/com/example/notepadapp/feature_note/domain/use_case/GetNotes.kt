@@ -6,9 +6,8 @@ import com.example.notepadapp.feature_note.domain.util.NoteOrder
 import com.example.notepadapp.feature_note.domain.util.OrderType
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
-import javax.inject.Inject
 
-class GetNotes @Inject constructor(
+class GetNotes(
     private val repository: NoteRepository
 ) {
 
